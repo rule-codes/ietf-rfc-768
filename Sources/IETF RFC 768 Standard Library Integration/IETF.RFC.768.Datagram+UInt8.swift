@@ -1,5 +1,5 @@
 internal import Byte
-public import RFC_768
+public import IETF_RFC_768
 
 extension IETF.RFC.`768`.Datagram {
 

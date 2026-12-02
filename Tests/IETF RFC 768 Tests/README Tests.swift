@@ -1,5 +1,5 @@
 import Byte
-import RFC_768
+import IETF_RFC_768
 import RFC_791
 import Testing
 

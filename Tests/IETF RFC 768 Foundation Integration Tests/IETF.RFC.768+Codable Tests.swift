@@ -1,6 +1,6 @@
 import Foundation
-import RFC_768
-import RFC_768_Foundation_Integration
+import IETF_RFC_768
+import IETF_RFC_768_Foundation_Integration
 import Testing
 
 enum `IETF.RFC.768+Codable Tests` {}

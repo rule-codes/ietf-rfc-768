@@ -11,14 +11,14 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 768", targets: ["RFC 768"]),
+        .library(name: "IETF RFC 768", targets: ["IETF RFC 768"]),
         .library(
-            name: "RFC 768 Standard Library Integration",
-            targets: ["RFC 768 Standard Library Integration"]
+            name: "IETF RFC 768 Standard Library Integration",
+            targets: ["IETF RFC 768 Standard Library Integration"]
         ),
         .library(
-            name: "RFC 768 Foundation Integration",
-            targets: ["RFC 768 Foundation Integration"]
+            name: "IETF RFC 768 Foundation Integration",
+            targets: ["IETF RFC 768 Foundation Integration"]
         ),
     ],
     traits: [
@@ -59,7 +59,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 768",
+            name: "IETF RFC 768",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
@@ -72,22 +72,22 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 768 Standard Library Integration",
+            name: "IETF RFC 768 Standard Library Integration",
             dependencies: [
-                .target(name: "RFC 768"),
+                .target(name: "IETF RFC 768"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
         .target(
-            name: "RFC 768 Foundation Integration",
+            name: "IETF RFC 768 Foundation Integration",
             dependencies: [
-                .target(name: "RFC 768")
+                .target(name: "IETF RFC 768")
             ]
         ),
         .testTarget(
-            name: "RFC 768 Tests",
+            name: "IETF RFC 768 Tests",
             dependencies: [
-                .target(name: "RFC 768"),
+                .target(name: "IETF RFC 768"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 791", package: "ietf-rfc-791"),
                 .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
@@ -98,18 +98,18 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 768 Standard Library Integration Tests",
+            name: "IETF RFC 768 Standard Library Integration Tests",
             dependencies: [
-                .target(name: "RFC 768"),
-                .target(name: "RFC 768 Standard Library Integration"),
+                .target(name: "IETF RFC 768"),
+                .target(name: "IETF RFC 768 Standard Library Integration"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
         .testTarget(
-            name: "RFC 768 Foundation Integration Tests",
+            name: "IETF RFC 768 Foundation Integration Tests",
             dependencies: [
-                .target(name: "RFC 768"),
-                .target(name: "RFC 768 Foundation Integration"),
+                .target(name: "IETF RFC 768"),
+                .target(name: "IETF RFC 768 Foundation Integration"),
             ]
         ),
     ],

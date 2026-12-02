@@ -1,6 +1,6 @@
 import Byte
-import RFC_768
-import RFC_768_Standard_Library_Integration
+import IETF_RFC_768
+import IETF_RFC_768_Standard_Library_Integration
 import Testing
 
 enum `IETF.RFC.768.Datagram+UInt8 Tests` {}

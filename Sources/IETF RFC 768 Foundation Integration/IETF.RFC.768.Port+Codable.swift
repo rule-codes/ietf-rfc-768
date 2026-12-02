@@ -1,6 +1,6 @@
-public import RFC_768
+public import IETF_RFC_768
 
-extension IETF.RFC.`768`.Checksum: Encodable, Decodable {
+extension IETF.RFC.`768`.Port: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
