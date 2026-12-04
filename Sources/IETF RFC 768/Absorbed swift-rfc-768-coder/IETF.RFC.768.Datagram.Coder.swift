@@ -42,7 +42,7 @@
                 data.append(byte)
             }
 
-            return IETF.RFC.`768`.Datagram(__unchecked: (), header: header, data: data)
+            return try IETF.RFC.`768`.Datagram(header: header, data: data)
         }
 
         public borrowing func serialize(_ output: Output, into buffer: inout Buffer) throws(Failure) {
