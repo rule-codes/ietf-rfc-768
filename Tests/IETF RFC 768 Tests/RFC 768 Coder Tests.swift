@@ -5,7 +5,7 @@
     import Cursor
     import Parser
     import IETF_RFC_768
-    import RFC_791
+    import IETF_RFC_791
     import Serializer
     import Testing
 

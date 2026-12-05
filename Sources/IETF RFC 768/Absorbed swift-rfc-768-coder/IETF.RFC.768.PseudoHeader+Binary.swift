@@ -1,7 +1,7 @@
 #if Coder
     public import Binary
     public import Byte
-    import RFC_791
+    import IETF_RFC_791
     private typealias IPProtocol = IETF.RFC.`791`.`Protocol`
 
     extension IETF.RFC.`768`.PseudoHeader: Binary.Serializable {
