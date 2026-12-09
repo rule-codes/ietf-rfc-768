@@ -1,6 +1,6 @@
 # ietf-rfc-768
 
-Use this package when you build, read or checksum UDP datagrams as defined by RFC 768. Start from `IETF.RFC.`768`.Datagram`, and use `IETF.RFC.`768`.PseudoHeader` with `IETF.RFC.`768`.Datagram.withChecksum(pseudo:)` when the datagram needs a checksum. IPv4 addresses come from swift-rfc-791.
+Use this package when you build, read or checksum UDP datagrams as defined by RFC 768. Start from `IETF.RFC.`768`.Datagram`, and use `IETF.RFC.`768`.PseudoHeader` with `IETF.RFC.`768`.Datagram.withChecksum(pseudo:)` when the datagram needs a checksum. IPv4 addresses come from ietf-rfc-791.
 
 ## Laws
 
