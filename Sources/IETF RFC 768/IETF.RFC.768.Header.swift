@@ -1,6 +1,6 @@
 extension IETF.RFC.`768` {
 
-    public struct Header: Hashable, Sendable {
+    @frozen public struct Header: Hashable, Sendable {
         public let source: Port
         public let destination: Port
         public let length: Length

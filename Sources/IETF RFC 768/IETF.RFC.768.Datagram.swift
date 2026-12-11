@@ -2,7 +2,7 @@ public import Byte
 
 extension IETF.RFC.`768` {
 
-    public struct Datagram: Hashable, Sendable {
+    @frozen public struct Datagram: Hashable, Sendable {
         public let header: Header
         public let data: [Byte]
 

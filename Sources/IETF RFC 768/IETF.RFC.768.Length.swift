@@ -1,6 +1,6 @@
 extension IETF.RFC.`768` {
 
-    public struct Length: Hashable, Sendable {
+    @frozen public struct Length: Hashable, Sendable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) throws(Error) {

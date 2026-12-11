@@ -1,6 +1,6 @@
 extension IETF.RFC.`768` {
 
-    public struct Port: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Port: RawRepresentable, Hashable, Sendable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) {

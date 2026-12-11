@@ -2,7 +2,7 @@ public import IETF_RFC_791
 
 extension IETF.RFC.`768` {
 
-    public struct PseudoHeader: Hashable, Sendable {
+    @frozen public struct PseudoHeader: Hashable, Sendable {
 
         public let source: IETF.RFC.`791`.IPv4.Address
 

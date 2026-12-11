@@ -1,6 +1,6 @@
 extension IETF.RFC.`768`.Datagram {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case dataTooLarge(_ size: Int)
 

@@ -1,6 +1,6 @@
 extension IETF.RFC.`768`.Port {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case empty
 
