@@ -3,6 +3,7 @@
 
     extension IETF.RFC.`768`.Checksum {
 
+        @inlinable
         public static func compute<P, H, D>(
             pseudo pseudoHeader: P,
             header udpHeader: H,
@@ -35,7 +36,8 @@
             return IETF.RFC.`768`.Checksum(rawValue: checksum)
         }
 
-        private static func sumWords<Bytes: Swift::Collection>(
+        @inlinable
+        static func sumWords<Bytes: Swift::Collection>(
             _ initial: UInt32,
             bytes: Bytes
         ) -> UInt32 where Bytes.Element == Byte {
@@ -50,6 +52,7 @@
             return sum
         }
 
+        @inlinable
         public static func verify<P, H, D>(
             pseudo pseudoHeader: P,
             header udpHeader: H,
