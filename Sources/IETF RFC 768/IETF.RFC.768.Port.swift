@@ -44,6 +44,17 @@ extension IETF.RFC.`768`.Port {
 
 extension IETF.RFC.`768`.Port {
 
+    public init(bigEndian: UInt16) {
+        self.init(rawValue: UInt16(bigEndian: bigEndian))
+    }
+
+    public var bigEndian: UInt16 {
+        rawValue.bigEndian
+    }
+}
+
+extension IETF.RFC.`768`.Port {
+
     public var isWellKnown: Bool { rawValue < 1024 }
 
     public var isRegistered: Bool { rawValue >= 1024 && rawValue < 49152 }

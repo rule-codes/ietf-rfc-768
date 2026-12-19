@@ -30,6 +30,13 @@ func bytes(_ values: UInt8...) -> [Byte] {
 extension `IETF.RFC.768 Tests`.`Port Tests` {
 
     @Test
+    func `a port round trips through network byte order`() {
+        let port = IETF.RFC.`768`.Port(8080)
+        #expect(UInt16(bigEndian: port.bigEndian) == 8080)
+        #expect(IETF.RFC.`768`.Port(bigEndian: port.bigEndian) == port)
+    }
+
+    @Test
     func `a port is its sixteen-bit number`() {
         let port = IETF.RFC.`768`.Port(8080)
         #expect(port.rawValue == 8080)
