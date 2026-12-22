@@ -1,14 +1,64 @@
 # ietf-rfc-768
 
-Use this package when you build, read or checksum UDP datagrams as defined by RFC 768. Start from `IETF.RFC.`768`.Datagram`, and use `IETF.RFC.`768`.PseudoHeader` with `IETF.RFC.`768`.Datagram.withChecksum(pseudo:)` when the datagram needs a checksum. IPv4 addresses come from ietf-rfc-791.
+Use this package when you build, read or checksum UDP datagrams as defined by RFC 768.
 
-## Laws
+Class: standard.
 
-- The length field counts the whole datagram, the eight header bytes included. A length below 8 is refused, and `IETF.RFC.`768`.Length.data` is the payload size.
-- Building a datagram from ports and a payload sets the length for you and refuses a payload longer than 65527 bytes. The checksum defaults to zero.
-- A zero checksum means the sender sent none. A checksum that computes to zero is sent as `0xFFFF` instead, so a computed checksum is never absent.
-- The checksum covers the pseudo header (source address, destination address, a zero octet, protocol 17 and the UDP length), then the header with its checksum field zeroed, then the payload. An odd-length payload is padded with one zero octet for the sum and not on the wire.
-- `IETF.RFC.`768`.Checksum.verify(pseudo:header:data:)` is true when the ones' complement sum over all three parts is all ones. A datagram sent without a checksum will usually not verify, so check `IETF.RFC.`768`.Checksum.isAbsent` first.
-- Ports are well-known below 1024, registered from 1024 to 49151 and dynamic from 49152.
-- On the wire every field is two bytes in network order. Parsing a datagram reads exactly the payload length the header declares and leaves any bytes after it in the input. A failed parse puts the input back where it started and names the field that failed.
-- With `RFC 768 Foundation Integration`, a port, length or checksum encodes as its number. A length below 8 fails to decode with a data-corrupted `DecodingError`.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-768", branch: "main")`
+- `.product(name: "IETF RFC 768", package: "ietf-rfc-768")`
+- `.product(name: "IETF RFC 768 Standard Library Integration", package: "ietf-rfc-768")`
+- `.product(name: "IETF RFC 768 Foundation Integration", package: "ietf-rfc-768")`
+
+## Products
+
+- `IETF RFC 768` (library)
+- `IETF RFC 768 Standard Library Integration` (library)
+- `IETF RFC 768 Foundation Integration` (library)
+
+## Traits
+
+- `Coder`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_768
+
+- `IETF.RFC.768` (enum)
+- `IETF.RFC.768.Checksum` (struct)
+- `IETF.RFC.768.Checksum.Coder` (struct)
+- `IETF.RFC.768.Checksum.Coder.Failure` (typealias)
+- `IETF.RFC.768.Checksum.Coder.Output` (typealias)
+- `IETF.RFC.768.Checksum.Error` (enum)
+- `IETF.RFC.768.Datagram` (struct)
+- `IETF.RFC.768.Datagram.Coder` (struct)
+- `IETF.RFC.768.Datagram.Coder.Failure` (typealias)
+- `IETF.RFC.768.Datagram.Coder.Output` (typealias)
+- `IETF.RFC.768.Datagram.Error` (enum)
+- `IETF.RFC.768.Header` (struct)
+- `IETF.RFC.768.Header.Coder` (struct)
+- `IETF.RFC.768.Header.Coder.Failure` (typealias)
+- `IETF.RFC.768.Header.Coder.Output` (typealias)
+- `IETF.RFC.768.Header.Error` (enum)
+- `IETF.RFC.768.Length` (struct)
+- `IETF.RFC.768.Length.Coder` (struct)
+- `IETF.RFC.768.Length.Coder.Failure` (typealias)
+- `IETF.RFC.768.Length.Coder.Output` (typealias)
+- `IETF.RFC.768.Length.Error` (enum)
+- `IETF.RFC.768.Port` (struct)
+- `IETF.RFC.768.Port.Coder` (struct)
+- `IETF.RFC.768.Port.Coder.Failure` (typealias)
+- `IETF.RFC.768.Port.Coder.Output` (typealias)
+- `IETF.RFC.768.Port.Error` (enum)
+- `IETF.RFC.768.PseudoHeader` (struct)
