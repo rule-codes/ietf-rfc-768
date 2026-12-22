@@ -10,6 +10,7 @@
             _ pseudoHeader: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte {
+            if buffer.isEmpty { buffer.reserveCapacity(12) }
             IETF.RFC.`791`.IPv4.Address.serialize(pseudoHeader.source, into: &buffer)
             IETF.RFC.`791`.IPv4.Address.serialize(pseudoHeader.destination, into: &buffer)
 
