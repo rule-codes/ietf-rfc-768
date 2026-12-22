@@ -1,6 +1,6 @@
 extension IETF.RFC.`768`.Header {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case source(_ underlying: IETF.RFC.`768`.Port.Error)
 
@@ -29,3 +29,5 @@ extension IETF.RFC.`768`.Header.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`768`.Header.Error: Swift.Hashable {}

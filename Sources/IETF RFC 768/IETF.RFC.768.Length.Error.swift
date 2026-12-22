@@ -1,6 +1,6 @@
 extension IETF.RFC.`768`.Length {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case empty
 
@@ -24,3 +24,5 @@ extension IETF.RFC.`768`.Length.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`768`.Length.Error: Swift.Hashable {}

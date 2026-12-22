@@ -1,6 +1,6 @@
 extension IETF.RFC.`768`.Datagram {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case dataTooLarge(_ size: Int)
 
@@ -34,3 +34,5 @@ extension IETF.RFC.`768`.Datagram.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`768`.Datagram.Error: Swift.Hashable {}
