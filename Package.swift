@@ -64,11 +64,11 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 791", package: "ietf-rfc-791"),
-                .product(name: "Coder", package: "coder"),
-                .product(name: "Cursor", package: "cursor"),
-                .product(name: "Parser", package: "parser"),
-                .product(name: "Serializer", package: "serializer"),
-                .product(name: "Binary", package: "binary"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
+                .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),
+                .product(name: "Parser", package: "parser", condition: .when(traits: ["Coder"])),
+                .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
+                .product(name: "Binary", package: "binary", condition: .when(traits: ["Coder"])),
             ]
         ),
         .target(
@@ -90,11 +90,11 @@ let package = Package(
                 .target(name: "IETF RFC 768"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 791", package: "ietf-rfc-791"),
-                .product(name: "Coder", package: "coder"),
-                .product(name: "Cursor", package: "cursor"),
-                .product(name: "Parser", package: "parser"),
-                .product(name: "Serializer", package: "serializer"),
-                .product(name: "Binary", package: "binary"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
+                .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),
+                .product(name: "Parser", package: "parser", condition: .when(traits: ["Coder"])),
+                .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
+                .product(name: "Binary", package: "binary", condition: .when(traits: ["Coder"])),
             ]
         ),
         .testTarget(
