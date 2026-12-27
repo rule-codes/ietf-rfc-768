@@ -46,7 +46,8 @@
 
             while let high = iterator.next() {
                 let low = iterator.next()?.bitPattern ?? 0
-                sum += UInt32(high.bitPattern) << 8 | UInt32(low)
+                let (partial, overflow) = sum.addingReportingOverflow(UInt32(high.bitPattern) << 8 | UInt32(low))
+                sum = overflow ? partial &+ 1 : partial
             }
 
             return sum

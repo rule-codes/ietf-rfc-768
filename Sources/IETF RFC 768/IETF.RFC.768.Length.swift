@@ -16,13 +16,19 @@ extension IETF.RFC.`768` {
             }
             self.rawValue = value
         }
+
+        init?(data: UInt16) {
+            let (total, overflow) = data.addingReportingOverflow(IETF.RFC.`768`.minimumLength)
+            guard !overflow else { return nil }
+            self.rawValue = total
+        }
     }
 }
 
 extension IETF.RFC.`768`.Length {
 
     public var data: UInt16 {
-        rawValue - IETF.RFC.`768`.minimumLength
+        rawValue &- IETF.RFC.`768`.minimumLength
     }
 }
 

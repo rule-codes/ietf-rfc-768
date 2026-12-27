@@ -4,8 +4,6 @@ extension IETF.RFC.`768`.Datagram {
 
         case dataTooLarge(_ size: Int)
 
-        case length(_ underlying: IETF.RFC.`768`.Length.Error)
-
         case header(_ underlying: IETF.RFC.`768`.Header.Error)
 
         case insufficientData(expected: Int, got: Int)
@@ -19,9 +17,6 @@ extension IETF.RFC.`768`.Datagram.Error: CustomStringConvertible {
         switch self {
         case .dataTooLarge(let size):
             return "Data too large: \(size) bytes exceeds maximum"
-
-        case .length(let error):
-            return "Invalid length: \(error)"
 
         case .header(let error):
             return "Invalid header: \(error)"

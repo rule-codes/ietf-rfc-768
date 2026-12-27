@@ -143,6 +143,18 @@ extension `IETF.RFC.768 Tests`.`Header Tests` {
         #expect(header.length.rawValue == 20)
         #expect(header.checksum.isAbsent)
     }
+
+    @Test(
+        arguments: [
+            (.source(.empty), "Invalid source port: Port bytes cannot be empty"),
+            (.destination(.insufficientBytes), "Invalid destination port: Port requires 2 bytes"),
+            (.length(.tooShort(7)), "Invalid length: Length 7 is less than minimum 8"),
+            (.checksum(.insufficientBytes), "Invalid checksum: Checksum requires 2 bytes"),
+        ] as [(IETF.RFC.`768`.Header.Error, String)]
+    )
+    func `a header error names the field and its cause`(error: IETF.RFC.`768`.Header.Error, text: String) {
+        #expect(error.description == text)
+    }
 }
 
 extension `IETF.RFC.768 Tests`.`Pseudo Header Tests` {
@@ -225,10 +237,10 @@ extension `IETF.RFC.768 Tests`.`Datagram Tests` {
         }
     }
 
-    @Test
-    func `a payload the length field cannot describe is refused`() {
-        let data = [Byte](repeating: Byte(bitPattern: 0), count: Int(UInt16.max))
-        #expect(throws: IETF.RFC.`768`.Datagram.Error.dataTooLarge(Int(UInt16.max))) {
+    @Test(arguments: [65_528, 65_535, 65_536])
+    func `a payload the length field cannot describe is refused`(count: Int) {
+        let data = [Byte](repeating: Byte(bitPattern: 0), count: count)
+        #expect(throws: IETF.RFC.`768`.Datagram.Error.dataTooLarge(count)) {
             try IETF.RFC.`768`.Datagram(source: .init(1), destination: .init(2), data: data)
         }
     }
@@ -238,6 +250,7 @@ extension `IETF.RFC.768 Tests`.`Datagram Tests` {
         let data = [Byte](repeating: Byte(bitPattern: 0), count: Int(UInt16.max) - IETF.RFC.`768`.headerSize)
         let datagram = try IETF.RFC.`768`.Datagram(source: .init(1), destination: .init(2), data: data)
         #expect(datagram.header.length.rawValue == UInt16.max)
+        #expect(Int(datagram.header.length.data) == data.count)
     }
 }
 

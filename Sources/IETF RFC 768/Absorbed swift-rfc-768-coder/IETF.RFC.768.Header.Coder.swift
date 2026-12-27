@@ -26,7 +26,6 @@
             do throws(IETF.RFC.`768`.Port.Error) {
                 source = try IETF.RFC.`768`.Port.Coder<Input, Buffer>().parse(&input)
             } catch {
-                input.seek(to: start)
                 throw .source(error)
             }
 

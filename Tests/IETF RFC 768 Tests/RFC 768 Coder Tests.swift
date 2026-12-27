@@ -262,6 +262,30 @@
             #expect(checksummed.header.checksum.rawValue == 0xFFFF)
             #expect(!checksummed.header.checksum.isAbsent)
         }
+
+        @Test
+        func `a sum past thirty-two bits keeps every carry`() {
+            let data = [Byte](repeating: Byte(bitPattern: 0xFF), count: 131_076) + bytes(0x12, 0x34)
+
+            #expect(IETF.RFC.`768`.Checksum.compute(pseudo: [], header: [], data: data).rawValue == 0xEDCB)
+            #expect(IETF.RFC.`768`.Checksum.verify(pseudo: [], header: bytes(0xED, 0xCB), data: data))
+            #expect(!IETF.RFC.`768`.Checksum.verify(pseudo: [], header: bytes(0xED, 0xCA), data: data))
+        }
+
+        @Test(
+            arguments: [
+                [0x0000], [0x0001], [0xFFFE], [0xFFFF], [0xFFFF, 0x0001], [0xFFFF, 0xFFFF], [0xFFFE, 0x0001],
+                [0x9E37, 0x79B9, 0x7F4A, 0x7C15, 0xF39C, 0xC060, 0x5CED, 0xC834],
+            ] as [[UInt16]]
+        )
+        func `the checksum is the complement of the sum modulo 65535`(words: [UInt16]) {
+            let data = words.flatMap { bytes(UInt8($0 >> 8), UInt8($0 & 0xFF)) }
+            let remainder = words.reduce(0) { $0 + Int($1) } % 0xFFFF
+
+            let checksum = IETF.RFC.`768`.Checksum.compute(pseudo: [], header: [], data: data)
+
+            #expect(Int(checksum.rawValue) == 0xFFFF - remainder)
+        }
     }
 
     extension `IETF.RFC.768 Tests`.Coder.`Header Tests` {
@@ -329,6 +353,28 @@
             #expect(throws: IETF.RFC.`768`.Header.Error.source(.empty)) {
                 try IETF.RFC.`768`.Header.coder.parse(&input)
             }
+        }
+
+        @Test(
+            arguments: [
+                (1, .source(.insufficientBytes)),
+                (2, .destination(.empty)),
+                (3, .destination(.insufficientBytes)),
+                (4, .length(.empty)),
+                (6, .checksum(.empty)),
+                (7, .checksum(.insufficientBytes)),
+            ] as [(Int, IETF.RFC.`768`.Header.Error)]
+        )
+        func `names the field where the bytes end and restores the cursor`(
+            count: Int,
+            error: IETF.RFC.`768`.Header.Error
+        ) {
+            let wire = bytes(0x30, 0x39, 0x00, 0x35, 0x00, 0x14, 0x00, 0x00).prefix(count)
+            var input = wire
+            #expect(throws: error) {
+                try IETF.RFC.`768`.Header.coder.parse(&input)
+            }
+            #expect(input == wire)
         }
 
         @Test

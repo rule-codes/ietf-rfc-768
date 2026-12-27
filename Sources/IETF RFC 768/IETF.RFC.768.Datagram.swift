@@ -29,17 +29,8 @@ extension IETF.RFC.`768`.Datagram {
         data: [Byte],
         checksum: IETF.RFC.`768`.Checksum = .zero
     ) throws(Error) {
-        let totalLength = IETF.RFC.`768`.headerSize + data.count
-
-        guard totalLength <= Int(UInt16.max) else {
+        guard let size = UInt16(exactly: data.count), let length = IETF.RFC.`768`.Length(data: size) else {
             throw .dataTooLarge(data.count)
-        }
-
-        let length: IETF.RFC.`768`.Length
-        do throws(IETF.RFC.`768`.Length.Error) {
-            length = try IETF.RFC.`768`.Length(UInt16(totalLength))
-        } catch {
-            throw .length(error)
         }
 
         self.init(

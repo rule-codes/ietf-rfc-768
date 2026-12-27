@@ -26,7 +26,6 @@
             do throws(IETF.RFC.`768`.Header.Error) {
                 header = try IETF.RFC.`768`.Header.Coder<Input, Buffer>().parse(&input)
             } catch {
-                input.seek(to: start)
                 throw .header(error)
             }
 
